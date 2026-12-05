@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "instagram-claude-connectors-new",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // Storage for your token, scheduled posts and uploaded media. Created automatically on deploy.
+  "kv_namespaces": [{ "binding": "KV","id": "997c5fbb8a684714abdad2c778df7287" }],
+  // The worker wakes every 5 minutes to publish scheduled posts and keep the token fresh.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    // Minutes ahead of UTC for times without a zone. 330 = India (IST). Example: 0 = UK winter, -300 = New York winter.
+    "TZ_OFFSET_MINUTES": "330"
+  },
+  "observability": { "enabled": true }
+}
